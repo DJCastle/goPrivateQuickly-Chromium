@@ -5,6 +5,22 @@ All notable changes to this extension are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Version scheme: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] — unreleased
+
+### Changed
+
+- **GPQ now requests no permissions at all.** The `storage` permission, used
+  only to remember that the welcome page had been shown, is gone: the browser
+  already opens the welcome page once per installation. Nothing is stored.
+  Updating shows no permission prompt.
+
+### Fixed
+
+- When private windows are turned off on the computer (an organization's
+  policy, parental controls), a click no longer leads to "You're all set" or
+  to setup steps that can't help. The welcome page says private windows are
+  turned off and who can change it.
+
 ## [1.3.0] — 2026-10-07
 
 ### Removed
