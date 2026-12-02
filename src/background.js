@@ -10,9 +10,10 @@
 // click runs here in the service worker rather than in a popup, so nothing can
 // be cut short by a popup closing as the new window takes focus.
 //
-// If the browser refuses to open the window, the click opens onboarding (which
-// walks the user through allowing GPQ in private windows) rather than failing
-// silently.
+// If the browser refuses to open the window, the click opens onboarding rather
+// than failing silently. Onboarding then shows either the setup steps (GPQ not
+// yet allowed in private windows) or, when GPQ is already allowed, that private
+// windows are turned off in this browser (policy, parental controls).
 //
 // Notes:
 //   - Chromium MV3 idles the service worker — never cache state in module
@@ -62,9 +63,12 @@ refreshIconForFocusedWindow();
 
 // ---- Toolbar click: open a private window ------------------------------
 
-async function openOnboarding() {
+// `reason` tells the page why it was opened: "blocked" means the browser
+// refused to open a private window when the icon was clicked.
+async function openOnboarding(reason) {
+  const page = reason ? `onboarding.html?reason=${reason}` : "onboarding.html";
   try {
-    await chrome.tabs.create({ url: chrome.runtime.getURL("onboarding.html") });
+    await chrome.tabs.create({ url: chrome.runtime.getURL(page) });
   } catch (err) {
     console.warn("Go Private Quickly: could not open onboarding —", err);
   }
@@ -72,7 +76,7 @@ async function openOnboarding() {
 
 chrome.action.onClicked.addListener(async () => {
   const result = await openPrivateWindow();
-  if (!result.ok) await openOnboarding();
+  if (!result.ok) await openOnboarding("blocked");
 });
 
 // ---- First-install onboarding ------------------------------------------

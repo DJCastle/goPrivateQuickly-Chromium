@@ -74,6 +74,8 @@ h2 {
 .fallback-note { margin: 0 0 6px; font-size: 13px; color: var(--text-muted); }
 #manual-fallback { margin: 0 0 14px; }
 
+.hint { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+
 .copy-row {
   display: flex;
   align-items: center;

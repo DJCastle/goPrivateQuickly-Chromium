@@ -40,6 +40,10 @@ node build.mjs
       onboarding page instead of failing silently, and no window is opened.
 - [ ] After enabling "Allow in Incognito" (Edge: "Allow in InPrivate"),
       clicking the icon opens a private window.
+- [ ] With incognito turned off by policy (`IncognitoModeAvailability` = 1;
+      Edge: `InPrivateModeAvailability` = 1) and GPQ allowed in incognito,
+      clicking the icon opens the welcome page in its "Private windows are
+      turned off in this browser" state — not "You're all set."
 - [ ] Multiple private windows can be opened safely; repeated clicks don't error.
 - [ ] No browser settings change: normal and private browsing settings are
       the same before and after using GPQ.
