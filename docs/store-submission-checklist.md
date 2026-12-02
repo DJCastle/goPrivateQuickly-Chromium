@@ -23,13 +23,11 @@ repo. Run the [testing checklist](testing-checklist.md) first.
 
 - [ ] Developer account active ($5 fee paid).
 - [ ] Manifest V3, `minimum_chrome_version` set.
-- [ ] Permissions = `["storage"]` only. No `privacy`, no host permissions.
+- [ ] No `permissions` key in the manifest: none requested, no host permissions.
 - [ ] **Single purpose**: "Open a private/incognito window from the toolbar."
       Exact paste text in `store-assets/chrome-web-store/listing.md`.
-- [ ] Permission justifications filled in:
-  - `storage` — a single `onboardingShown` flag so the welcome page opens
-    once; no settings, no browsing data.
-- [ ] Remove the old `privacy` justification if the dashboard still shows it.
+- [ ] Permission justifications: none needed. Clear the old `storage` and
+      `privacy` justifications if the dashboard still shows them.
 - [ ] Host permission justification: none requested.
 - [ ] Remote code justification: none; all code is bundled; strict CSP.
 - [ ] Data privacy disclosures: collects nothing; sells nothing; no use beyond
@@ -42,9 +40,9 @@ repo. Run the [testing checklist](testing-checklist.md) first.
 ## Microsoft Edge Add-ons
 
 - [ ] Upload the same `dist/chromium.zip` in Partner Center.
-- [ ] Single purpose, `storage` justification, description and certification
-      notes pasted from `store-assets/edge-add-ons/listing.md`; old `privacy`
-      justification removed.
+- [ ] Single purpose, description and certification notes pasted from
+      `store-assets/edge-add-ons/listing.md`; old `storage` and `privacy`
+      justifications removed.
 
 ## Post-submission
 

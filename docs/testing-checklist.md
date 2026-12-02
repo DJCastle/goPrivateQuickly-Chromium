@@ -66,7 +66,10 @@ node build.mjs
 - [ ] No private-window URLs are stored in sync/local/session storage.
 - [ ] No private-window URLs appear in console logs.
 - [ ] No remote resources (scripts, fonts, images) are loaded.
-- [ ] Storage contains only the `onboardingShown` flag.
+- [ ] The installed extension lists no permissions on its Details page, and
+      its extension storage is empty.
+- [ ] Updating from 1.3.0 does not re-open the welcome page and shows no
+      permission prompt.
 
 ## Accessibility
 

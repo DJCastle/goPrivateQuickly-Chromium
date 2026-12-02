@@ -63,8 +63,8 @@ ever lands here.
 1. **No analytics, telemetry, error reporting, or crash reporting.** Ever.
 2. **No remote code loading or execution.** All code ships in the package.
 3. **No host permissions, no `tabs`, no `activeTab`** unless genuinely needed.
-   Current permissions: `["storage"]` only (one `onboardingShown` flag in
-   `chrome.storage.local`). No `privacy` — GPQ changes no browser settings.
+   Current permissions: none (`storage` was dropped in 1.3.1, `privacy` in
+   1.3.0). GPQ stores nothing and changes no browser settings.
 4. **No `eval()`, no `new Function()`, no inline event handlers.**
 5. **No content scripts** — GPQ needs no DOM access on real pages.
 6. **No bundler, no TypeScript, no framework.** Vanilla JS, single source tree.
@@ -75,7 +75,7 @@ ever lands here.
 - `manifest.json` is the single source of truth (no more base+overlay merge).
 - `chrome.*` namespace throughout; each source file under ~150 lines.
 - No state in service-worker module scope (MV3 idles the worker) — re-derive
-  from the browser (or `chrome.storage`) on every event.
+  from the browser on every event. Nothing is stored.
 - Toolbar click runs in the service worker (`chrome.action.onClicked`), never a
   popup; if `windows.create({ incognito: true })` throws, open onboarding.
 - Edge wording: onboarding detects `Edg/` in the UA → "Allow in InPrivate" +
@@ -87,6 +87,9 @@ ever lands here.
 ## Known issues / don't reintroduce
 
 - **MV3 service worker idles** — never cache state in worker module scope.
+- **No storage, no permissions (1.3.1).** `runtime.onInstalled` with reason
+  `"install"` fires once per installation, so the old `onboardingShown` flag
+  did no work. Don't reintroduce `storage` to remember first-run.
 - **`onStartup` does NOT fire on "Continue where you left off"** when an
   instance is already running — only on cold profile launch.
 - **Default-disabled in incognito.** Users enable per-extension in

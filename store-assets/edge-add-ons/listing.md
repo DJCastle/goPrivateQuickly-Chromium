@@ -36,12 +36,9 @@ Partner Center.
 
 > Go Private Quickly's single purpose is to open a new InPrivate browser window when the user clicks its toolbar icon. The toolbar icon also shows whether the focused window is InPrivate. The extension changes no browser settings and performs no other function.
 
-**Permission justification — `storage`** (324 chars)
-
-> Used solely to store a single onboardingShown flag in chrome.storage.local, so the one-time welcome page that explains how to allow the extension in InPrivate opens only once, on first install. No settings, personal data, or browsing data (URLs, history, tabs, page content) are stored, and nothing is synced or transmitted.
-
-The `privacy` permission is no longer requested as of 1.3.0. If Partner Center
-still shows a `privacy` justification field from 1.2.0, clear it.
+**Permission justifications:** none. 1.3.1 requests no permissions. If Partner
+Center still shows a `storage` justification field from 1.3.0 or a `privacy`
+one from 1.2.0, clear it.
 
 **Are you using remote code?** No, I am not using remote code.
 
@@ -72,7 +69,7 @@ PRIVACY, FOR REAL
 - No data collection. None.
 - No analytics, no telemetry, no error reporting.
 - Zero network requests. The extension never connects to the internet.
-- One permission: "storage," used only to remember that you've seen the one-time welcome page. There are no settings to store.
+- No permissions at all. It asks the browser for nothing and stores nothing.
 - No third-party code, no CDNs, no remote scripts. It's open source, so you can read every line.
 
 ONE-TIME SETUP
@@ -103,7 +100,7 @@ Chrome tile. **Large promotional tile** (optional, 1400×560): none.
 ## Notes for certification
 
 ```
-Single-purpose extension: one click on the toolbar icon opens a new InPrivate window. There is no popup and no settings page. The extension changes no browser settings; its only permission is "storage", used for a single onboardingShown flag.
+Single-purpose extension: one click on the toolbar icon opens a new InPrivate window. There is no popup and no settings page. The extension changes no browser settings, requests no permissions and stores nothing.
 
 To test: install, then allow the extension in InPrivate when the welcome page asks (edge://extensions > Go Private Quickly > Details > Allow in InPrivate). Click the toolbar icon: a new InPrivate window opens. Before that permission is granted, the click opens the welcome page instead, and no window is opened.
 

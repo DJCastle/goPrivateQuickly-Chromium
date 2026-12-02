@@ -1,7 +1,7 @@
 # Permissions & Reviewer Notes — Go Private Quickly
 
-This document explains every permission the extension requests and why it is
-required. It is written for store reviewers and privacy-conscious users. The
+This document explains what the extension requests from the browser (nothing)
+and why. It is written for store reviewers and privacy-conscious users. The
 canonical privacy policy is [`../PRIVACY.md`](../PRIVACY.md).
 
 ## Final permission list
@@ -9,9 +9,7 @@ canonical privacy policy is [`../PRIVACY.md`](../PRIVACY.md).
 This repository ships the **Chromium** build (Chrome, Edge, Brave, Vivaldi,
 Arc).
 
-| Permission | Required for | Notes |
-| --- | --- | --- |
-| `storage` | Remembering the welcome page was shown | A single `onboardingShown` flag in `chrome.storage.local`. No settings, no browsing data. |
+**None.** The manifest has no `permissions` key. The extension stores nothing.
 
 No host permissions. No `tabs`, `activeTab`, `cookies`, `downloads`,
 `bookmarks`, `history`, `management`, `privacy`, `proxy`, `webRequest`,
@@ -29,12 +27,13 @@ own onboarding page and, on request, the browser's extensions page),
 `chrome.runtime`, and `chrome.extension.isAllowedIncognitoAccess()` (onboarding
 status). None of these read tab URLs or page content.
 
-## Reviewer note — why `storage` is required
+## Reviewer note — why `storage` was removed in 1.3.1
 
-- **`storage`** — The only data stored is a single `onboardingShown` boolean so
-  the one-time welcome page doesn't re-open. Total size is a few bytes. No
-  settings, browsing history, URLs, queries, page content, cookies, or
-  identifiers are ever stored. Nothing is transmitted.
+Versions up to 1.3.0 requested `storage` for a single `onboardingShown` boolean,
+so the one-time welcome page wouldn't re-open. The browser already sends
+`runtime.onInstalled` with reason `"install"` once per installation, so the flag
+did no work, and the permission went with it. Removing a permission needs no
+user re-consent.
 
 ## What this build never changes
 

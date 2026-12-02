@@ -81,12 +81,12 @@ can't open private ones on your behalf.
 
 ## Permissions
 
-Only `"storage"` — used solely to remember that you've already seen the
-one-time welcome page (a single `onboardingShown` flag in
-`chrome.storage.local`). GPQ changes no browser settings and does not
-request `privacy`.
+None. GPQ requests no permissions at all, stores nothing, and changes no
+browser settings. (Versions before 1.3.1 requested `"storage"` to remember
+that the welcome page had been shown; the browser already guarantees that,
+so the permission was dropped.)
 
-GPQ does not request and does not have access to your tabs, history,
+GPQ does not have access to your tabs, history,
 cookies, bookmarks, downloads, any specific websites, or any VPN/other
 installed software. Full justification lives in
 [`docs/permissions.md`](docs/permissions.md) and the

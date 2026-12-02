@@ -58,7 +58,7 @@ PRIVACY, FOR REAL
 - No data collection. None.
 - No analytics, no telemetry, no error reporting.
 - Zero network requests — the extension never connects to the internet, period.
-- One permission: "storage," used only to remember that you've seen the one-time welcome page. There are no settings to store.
+- No permissions at all. It asks the browser for nothing and stores nothing.
 - No third-party code, no CDNs, no remote scripts. It's open source, so you can read every line.
 
 ONE-TIME SETUP
@@ -72,7 +72,7 @@ Privacy Policy: https://codecraftedapps.com/extensions/go-private-quickly/privac
 Terms of Use: https://codecraftedapps.com/extensions/go-private-quickly/terms.html
 ```
 
-_CWS allows up to 16,000 characters here. Currently: 2431._
+_CWS allows up to 16,000 characters here. Currently: 2381._
 
 ## Single purpose description
 
@@ -84,14 +84,8 @@ _Max 1,000 chars. Currently: 265._
 
 ## Permission justifications
 
-The only permission is `storage`. If the dashboard still lists a `privacy`
-justification from 1.2.0, clear it — 1.3.0 no longer requests `privacy`.
-
-### `storage`
-
-> Used solely to store a single onboardingShown flag in chrome.storage.local, so the one-time welcome page that explains how to allow the extension in incognito opens only once, on first install. No settings, personal data, or browsing data (URLs, history, tabs, page content) are stored, and nothing is synced or transmitted.
-
-_Max 1,000 chars. Currently: 324._
+None: 1.3.1 requests no permissions. If the dashboard still lists a `storage`
+justification from 1.3.0 or a `privacy` one from 1.2.0, clear it.
 
 ## Host permission justifications
 

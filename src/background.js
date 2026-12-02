@@ -17,7 +17,8 @@
 //
 // Notes:
 //   - Chromium MV3 idles the service worker — never cache state in module
-//     scope. Every event handler re-derives state from the browser.
+//     scope. Every event handler re-derives state from the browser. Nothing
+//     is stored: GPQ requests no permissions at all.
 
 import { openPrivateWindow } from "./launch.js";
 
@@ -81,17 +82,9 @@ chrome.action.onClicked.addListener(async () => {
 
 // ---- First-install onboarding ------------------------------------------
 
-const ONBOARDING_SHOWN_KEY = "onboardingShown";
-
+// The browser sends reason "install" once per installation, so nothing needs
+// remembering — which is why GPQ requests no permissions and stores nothing.
 chrome.runtime.onInstalled.addListener(async (details) => {
   if (details.reason !== "install") return;
-  try {
-    const res = await chrome.storage.local.get({ [ONBOARDING_SHOWN_KEY]: false });
-    if (res[ONBOARDING_SHOWN_KEY]) return;
-    await chrome.storage.local.set({ [ONBOARDING_SHOWN_KEY]: true });
-  } catch {
-    // If storage is unavailable, still show onboarding — the worst
-    // case is the user sees it twice on a future reinstall.
-  }
   await openOnboarding();
 });
