@@ -1,5 +1,7 @@
 # Chrome Web Store — Listing Copy
 
+> **Do not paste this before version 1.3.1 is live in the store.** It says the extension asks for no permissions and stores nothing. That is true of 1.3.1; the version in the store today asks for `storage`.
+
 This document is structured so you can copy-paste each field straight
 into the Chrome Web Store developer dashboard. The CWS listing also
 serves users of **Brave, Microsoft Edge, Arc, and Vivaldi** —
