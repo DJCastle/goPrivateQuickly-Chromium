@@ -1,5 +1,7 @@
 # Microsoft Edge Add-ons — Listing Copy
 
+> **Do not paste this before version 1.3.1 is live in the store.** It says the extension asks for no permissions and stores nothing. That is true of 1.3.1; the version in the store today asks for `storage`.
+
 Copy-paste fields for Partner Center (partner.microsoft.com → Edge).
 Upload the same `dist/chromium.zip` as the Chrome Web Store — no Edge-specific
 build. Requirements checked against Microsoft's "Publish a Microsoft Edge
