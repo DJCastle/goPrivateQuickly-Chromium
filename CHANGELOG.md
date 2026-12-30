@@ -14,6 +14,10 @@ Version scheme: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   already opens the welcome page once per installation. Nothing is stored.
   Updating shows no permission prompt.
 
+- **The welcome page links to the Terms and the Privacy policy.** Its footer
+  now says that using GPQ means agreeing to the Terms, with a link to each
+  page on codecraftedapps.com. The links do nothing until clicked.
+
 ### Fixed
 
 - When private windows are turned off on the computer (an organization's
